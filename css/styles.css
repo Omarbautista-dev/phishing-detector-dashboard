@@ -379,8 +379,69 @@ body {
 .alerts-list .measure-row { justify-content: center; }
 .block-btn { margin-top: 8px; align-self: flex-end; }
 
+/* Seguridad en Redes */
+.network-hint {
+    font-size: 12px;
+    background: #e3e6be;
+    color: #2a3c33;
+    border-radius: 10px;
+    padding: 8px 10px;
+}
+.network-hint strong { color: #7a1236; }
+
+.network-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 14px;
+}
+.network-controls {
+    background: #557263;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+}
+.network-controls label { display: flex; flex-direction: column; gap: 3px; }
+.network-controls select,
+.network-controls input[type="number"] {
+    background: #e3e6be;
+    border: none;
+    border-radius: 7px;
+    padding: 5px 7px;
+    color: #2a3c33;
+    font-size: 12px;
+}
+.network-controls label.chk { flex-direction: row; align-items: center; gap: 7px; }
+.net-source { font-size: 10px; opacity: .8; }
+
+.network-result {
+    background: #557263;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.net-score-row { display: flex; justify-content: space-between; align-items: center; }
+.net-level { color: #fff; font-weight: bold; font-size: 12px; padding: 3px 10px; border-radius: 10px; background: #2a3c33; }
+.net-bar { height: 8px; background: #e3e6be; border-radius: 4px; overflow: hidden; }
+.net-bar > div { height: 100%; width: 0; transition: width .3s; }
+.net-findings { display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto; }
+.net-finding { background: #e3e6be; color: #2a3c33; border-radius: 8px; padding: 6px 8px; font-size: 11px; }
+.net-finding span { font-size: 10px; opacity: .85; }
+.net-finding.ok { background: #c8e6b0; }
+.net-rules { display: flex; flex-direction: column; gap: 3px; }
+.net-rule { font-size: 11px; color: #f0d58c; font-weight: 600; }
+.net-recs { background: #e3e6be; color: #2a3c33; border-radius: 8px; padding: 8px; font-size: 11px; }
+.net-recs-title { font-weight: bold; margin-bottom: 4px; }
+.net-rec { margin: 2px 0; }
+.net-aviso { margin-top: 6px; color: #7a1236; font-weight: bold; }
+
 @media (max-width: 900px) {
     .dashboard-container { grid-template-columns: 1fr; }
     .grid-two-columns { grid-template-columns: 1fr; }
     .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .network-grid { grid-template-columns: 1fr; }
 }

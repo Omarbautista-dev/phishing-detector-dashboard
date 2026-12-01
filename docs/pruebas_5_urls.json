@@ -1,0 +1,140 @@
+[
+  {
+    "url": "https://www.banco.com.mx",
+    "phishing": {
+      "nivel": "segura",
+      "score": 0,
+      "indicadores": []
+    },
+    "red": {
+      "nivel": "bajo",
+      "score": 0,
+      "indicadores": [],
+      "reglas": [],
+      "contexto": {
+        "wifi": "wpa2",
+        "tls": "1.3",
+        "cert_valido": true,
+        "hsts": true,
+        "redirects": 0,
+        "dns_ok": true
+      }
+    },
+    "explicacion": "Sitio legítimo por HTTPS con TLS/certificado válidos."
+  },
+  {
+    "url": "http://192.168.0.1/banco-seguro-login@fake.com/verify",
+    "phishing": {
+      "nivel": "critica",
+      "score": 70,
+      "indicadores": [
+        "ip",
+        "keywords",
+        "sin_https",
+        "arroba"
+      ]
+    },
+    "red": {
+      "nivel": "medio",
+      "score": 35,
+      "indicadores": [
+        "http_plano",
+        "ip_directa"
+      ],
+      "reglas": [],
+      "contexto": {
+        "wifi": "wpa2",
+        "tls": "1.3",
+        "cert_valido": true,
+        "hsts": true,
+        "redirects": 0,
+        "dns_ok": true
+      }
+    },
+    "explicacion": "HTTP, IP explícita y @ que oculta el destino real."
+  },
+  {
+    "url": "https://banco-seguro-login.verify-account-update.com.mx/update",
+    "phishing": {
+      "nivel": "sospechosa",
+      "score": 26,
+      "indicadores": [
+        "keywords",
+        "guion"
+      ]
+    },
+    "red": {
+      "nivel": "bajo",
+      "score": 0,
+      "indicadores": [],
+      "reglas": [],
+      "contexto": {
+        "wifi": "wpa2",
+        "tls": "1.3",
+        "cert_valido": true,
+        "hsts": true,
+        "redirects": 0,
+        "dns_ok": true
+      }
+    },
+    "explicacion": "HTTPS válido pero dominio y palabras clave de phishing: el cifrado no valida la legitimidad."
+  },
+  {
+    "url": "https://bit.ly/3xK9fQm",
+    "phishing": {
+      "nivel": "segura",
+      "score": 0,
+      "indicadores": []
+    },
+    "red": {
+      "nivel": "bajo",
+      "score": 0,
+      "indicadores": [],
+      "reglas": [],
+      "contexto": {
+        "wifi": "wpa2",
+        "tls": "1.3",
+        "cert_valido": true,
+        "hsts": true,
+        "redirects": 2,
+        "dns_ok": true
+      }
+    },
+    "explicacion": "Acortador: el motor de reglas no ve el destino final (límite documentado)."
+  },
+  {
+    "url": "http://10.0.0.5:8080/sat/login",
+    "phishing": {
+      "nivel": "sospechosa",
+      "score": 48,
+      "indicadores": [
+        "ip",
+        "keywords",
+        "sin_https"
+      ]
+    },
+    "red": {
+      "nivel": "critico",
+      "score": 85,
+      "indicadores": [
+        "http_plano",
+        "ip_directa",
+        "puerto_no_estandar",
+        "wifi_abierta"
+      ],
+      "reglas": [
+        "R1: HTTP plano + puerto no estándar ⇒ mínimo ALTO",
+        "R2: Wi-Fi insegura + HTTP plano ⇒ CRÍTICO"
+      ],
+      "contexto": {
+        "wifi": "abierta",
+        "tls": "1.0",
+        "cert_valido": false,
+        "hsts": false,
+        "redirects": 0,
+        "dns_ok": true
+      }
+    },
+    "explicacion": "HTTP, puerto no estándar, IP, Wi-Fi abierta y certificado inválido."
+  }
+]
