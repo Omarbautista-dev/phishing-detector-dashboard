@@ -64,16 +64,40 @@ El módulo evalúa la **capa de red** y suma 0–100 puntos:
 - **R3** HTTPS con TLS obsoleto o sin HSTS ⇒ mínimo **MEDIO**.
 - **R4** Certificado inválido o DNS inconsistente ⇒ mínimo **ALTO**.
 
-## 5. Topología de red
+## 5. Modo conectado (dashboard ↔ API)
+
+El dashboard en GitHub Pages se abre por **HTTPS**, y el navegador bloquea las llamadas a `http://localhost`
+(mixed content / Private Network Access). Por eso aparece **“Modo local (API sin conexión)”** aunque la API
+esté levantada: el front cae correctamente al motor local.
+
+Para usar el **modo conectado** hay que abrir el dashboard por HTTP local:
+
+```bash
+python3 serve.py            # dashboard en http://localhost:8080 + API en http://localhost:8000
+# abrir http://localhost:8080  →  "API conectada"
+```
+
+Alternativas:
+- `python3 backend/api.py --port 8000` y servir el front con `python3 -m http.server 8080` en otra terminal.
+- Publicar la API con **HTTPS** (reverse proxy TLS) y configurar
+  `localStorage.setItem("phishing_api_base", "https://api.ejemplo.com")`.
+- La API ya responde al preflight con `Access-Control-Allow-Private-Network: true` para Chrome.
+
+El modo local **no es un error**: el motor espejo usa los mismos pesos y umbrales, por lo que el análisis
+sigue siendo válido sin backend.
+
+---
+
+## 6. Topología de red
 Ver documento dedicado: [topologia-red.md](topologia-red.md) (VLAN, direccionamiento IP y VPN).
 
 Resumen: usuarios cable (VLAN 10) y Wi-Fi (VLAN 20) → firewall/router → DMZ (VLAN 30) con la API → Internet; acceso remoto por VPN (VLAN 40) con MFA. El dashboard puede alojarse en DMZ o en Pages, consumiendo la API por 443.
 
-## 6. Controles preventivos
+## 7. Controles preventivos
 **Usuarios:** verificar dominio (no solo el candado), no reutilizar contraseñas, MFA, actualizar navegador/SO, evitar Wi-Fi abiertas o usar VPN, desconfiar de URLs con IP/@/guiones y de acortadores, reportar correos sospechosos.
 **Organizaciones:** segmentación VLAN y DMZ, firewall de salida, DNS confiable con DoH/DoT y DNSSEC, TLS 1.2+ y HSTS, certificados gestionados, WPA3/WPA2-Enterprise, monitoreo/alertas, bloqueo por reputación y capacitación anti-phishing.
 
-## 7. Prueba final — 5 URLs de laboratorio
+## 8. Prueba final — 5 URLs de laboratorio
 Ejecutada con `python3 tests/demo_5_urls.py` (resultados en `docs/pruebas_5_urls.json`):
 
 | # | URL | Phishing (7 ind.) | Red (conexión) | Explicación |
