@@ -33,7 +33,7 @@ PORTADA = {
     "titulo": "Phishing Detector",
     "subtitulo": "Sistema de detección y análisis de phishing con módulo de seguridad en redes",
     "documento": "Informe técnico final · Competencia 4",
-    "integrantes": ["Omar Bautista [matrícula]", "John [apellidos] [matrícula]"],
+    "integrantes": ["Omar de Jesús Bautista Ramírez · 23700126", "John Villar · [matrícula]"],
     "docente": "Docente: [nombre del docente]",
     "fecha": "Comitán de Domínguez, Chiapas · 1 de diciembre de 2026",
 }
