@@ -38,6 +38,8 @@ PORTADA = {
     "fecha": "Comitán de Domínguez, Chiapas · 1 de diciembre de 2026",
 }
 
+PIE_TEXTO = "Phishing Detector · Informe técnico final · "
+
 
 def sombrear(celda, hex_color: str) -> None:
     tcPr = celda._tc.get_or_add_tcPr()
@@ -187,7 +189,7 @@ def render() -> None:
     # Pie de página con número
     pie = sec.footer.paragraphs[0]
     pie.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = pie.add_run("Phishing Detector · Informe técnico final · ")
+    r = pie.add_run(PIE_TEXTO)
     r.font.size = Pt(8); r.font.color.rgb = GRIS
     numero_pagina(pie)
 

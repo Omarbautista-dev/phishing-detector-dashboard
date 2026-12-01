@@ -130,6 +130,7 @@ Para agregar un indicador nuevo, agrega un objeto a `INDICATORS` y su `.legend-i
 
 Entrega final:
 
+- `docs/ENTREGA-FINAL-COMPLETA.pdf` (documento único: informe + manual + pruebas + evidencias + código)
 - `docs/INFORME-TECNICO-FINAL.pdf` · `docs/INFORME-TECNICO-FINAL.docx` · `docs/INFORME-TECNICO-FINAL.md`
 - `docs/MANUAL-EJECUCION.md`
 - `docs/PRUEBAS-FINALES.md`
