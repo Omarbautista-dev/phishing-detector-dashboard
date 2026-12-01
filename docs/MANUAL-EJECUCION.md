@@ -1,5 +1,5 @@
 # Manual breve de ejecución — Phishing Detector
-> Versión 1.1.5 · Entorno de laboratorio · Omar & John
+> Versión 1.2.2 · Entorno de laboratorio · Omar & John
 
 ## 1. Requisitos
 
