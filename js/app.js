@@ -156,9 +156,23 @@ function estadoApi() {
   if (!el) return;
   el.classList.toggle("online", state.apiOnline);
   el.classList.toggle("offline", !state.apiOnline);
-  el.innerHTML = state.apiOnline
-    ? `<i class="fa-solid fa-circle-check"></i> API conectada`
-    : `<i class="fa-solid fa-circle-exclamation"></i> Modo local (API sin conexión)`;
+  if (state.apiOnline) {
+    el.innerHTML = `<i class="fa-solid fa-circle-check"></i> API conectada`;
+    el.title = window.PhishingAPI?.base?.() || "";
+    return;
+  }
+  // Pista util: en GitHub Pages (HTTPS) el navegador bloquea http://localhost.
+  const apiBase = window.PhishingAPI?.base?.() || "";
+  const httpsPage = location.protocol === "https:";
+  if (httpsPage && /^http:\/\/(localhost|127\.0\.0\.1)/.test(apiBase)) {
+    el.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Modo local — abre en localhost:8080`;
+    el.title =
+      "Esta pagina es HTTPS y el navegador bloquea llamadas a http://localhost. " +
+      "Sirve el dashboard en local (python3 -m http.server 8080) o publica la API con HTTPS.";
+  } else {
+    el.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Modo local (API sin conexión)`;
+    el.title = `Inicia la API: python3 backend/api.py --port 8000 (${apiBase})`;
+  }
 }
 
 // ---------------- Análisis ----------------
