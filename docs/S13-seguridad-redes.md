@@ -73,12 +73,15 @@ esté levantada: el front cae correctamente al motor local.
 Para usar el **modo conectado** hay que abrir el dashboard por HTTP local:
 
 ```bash
-python3 serve.py            # dashboard en http://localhost:8080 + API en http://localhost:8000
-# abrir http://localhost:8080  →  "API conectada"
+python3 serve.py            # un solo puerto: dashboard + API
+# abrir http://localhost:8000  →  "API conectada"
 ```
 
+`serve.py` sirve el dashboard en `/` y la API en `/api/*` desde el **mismo origen**, así que no hay
+problemas de CORS ni de puertos cruzados.
+
 Alternativas:
-- `python3 backend/api.py --port 8000` y servir el front con `python3 -m http.server 8080` en otra terminal.
+- `python3 backend/api.py --port 8000` y servir el front con `python3 -m http.server 8080` (dos puertos).
 - Publicar la API con **HTTPS** (reverse proxy TLS) y configurar
   `localStorage.setItem("phishing_api_base", "https://api.ejemplo.com")`.
 - La API ya responde al preflight con `Access-Control-Allow-Private-Network: true` para Chrome.

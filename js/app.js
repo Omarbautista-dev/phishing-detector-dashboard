@@ -165,10 +165,10 @@ function estadoApi() {
   const apiBase = window.PhishingAPI?.base?.() || "";
   const httpsPage = location.protocol === "https:";
   if (httpsPage && /^http:\/\/(localhost|127\.0\.0\.1)/.test(apiBase)) {
-    el.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Modo local — abre en localhost:8080`;
+    el.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Modo local — usa http://localhost:8000`;
     el.title =
       "Esta pagina es HTTPS y el navegador bloquea llamadas a http://localhost. " +
-      "Sirve el dashboard en local (python3 -m http.server 8080) o publica la API con HTTPS.";
+      "Ejecuta 'python3 serve.py' y abre http://localhost:8000 (dashboard + API en un solo puerto).";
   } else {
     el.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Modo local (API sin conexión)`;
     el.title = `Inicia la API: python3 backend/api.py --port 8000 (${apiBase})`;
