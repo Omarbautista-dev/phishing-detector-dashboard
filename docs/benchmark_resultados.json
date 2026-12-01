@@ -1,0 +1,37 @@
+{
+  "fecha": "2026-12-01 15:09:34",
+  "dataset": "dataset/dataset_normalizado.csv",
+  "calidad": {
+    "total": 69,
+    "tp": 27,
+    "fp": 0,
+    "tn": 40,
+    "fn": 2,
+    "accuracy": 0.971,
+    "precision": 1.0,
+    "recall": 0.931,
+    "f1": 0.9643,
+    "falsos_positivos": [],
+    "falsos_negativos": [
+      "https://bit.ly/3xK9fQm",
+      "https://g00gle.com.mx/secure/account"
+    ]
+  },
+  "latencia_motor": {
+    "n": 2000,
+    "media_ms": 0.018,
+    "p50_ms": 0.016,
+    "p95_ms": 0.026,
+    "p99_ms": 0.034,
+    "max_ms": 0.084
+  },
+  "latencia_api": {
+    "n": 200,
+    "media_ms": 35.649,
+    "p50_ms": 34.908,
+    "p95_ms": 41.334,
+    "p99_ms": 49.811,
+    "max_ms": 118.763,
+    "throughput_rps": 28.0
+  }
+}
