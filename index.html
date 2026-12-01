@@ -36,6 +36,27 @@
     <!-- Área Principal Derecha -->
     <section class="main-content">
 
+        <!-- Métricas de análisis (S09) -->
+        <div class="metrics-grid">
+            <div class="metric-card total">
+                <span class="metric-label">URLs analizadas</span>
+                <span class="metric-value" id="metric-total">0</span>
+            </div>
+            <div class="metric-card segura">
+                <span class="metric-label">Seguras</span>
+                <span class="metric-value" id="metric-segura">0</span>
+            </div>
+            <div class="metric-card sospechosa">
+                <span class="metric-label">Sospechosas</span>
+                <span class="metric-value" id="metric-sospechosa">0</span>
+            </div>
+            <div class="metric-card critica">
+                <span class="metric-label">Críticas</span>
+                <span class="metric-value" id="metric-critica">0</span>
+            </div>
+            <div class="metric-bar" id="metrics-bar"></div>
+        </div>
+
         <!-- Barra de Búsqueda / Input -->
         <div class="search-section">
             <form class="search-bar" id="analyze-form">
@@ -43,6 +64,14 @@
                 <input type="text" id="url-input" placeholder="Ingrese la URL a analizar" autocomplete="off">
                 <button type="submit" id="analyze-btn" aria-label="Analizar"><i class="fa-solid fa-magnifying-glass search-icon"></i></button>
             </form>
+            <div class="toolbar">
+                <span id="api-status" class="api-status offline"><i class="fa-solid fa-circle-exclamation"></i> Modo local</span>
+                <div class="toolbar-actions">
+                    <button class="tool-btn" id="export-csv" title="Exportar reporte CSV"><i class="fa-solid fa-file-csv"></i> CSV</button>
+                    <button class="tool-btn" id="export-json" title="Exportar reporte JSON"><i class="fa-solid fa-file-code"></i> JSON</button>
+                    <button class="tool-btn danger" id="clear-history" title="Borrar historial local"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            </div>
         </div>
 
         <!-- Grilla para Indicadores y Medidas -->
@@ -72,13 +101,26 @@
                 <div class="measures-container" id="measures-list">
                     <div class="measure-row">Sin análisis — ingresa una URL.</div>
                 </div>
+                <button class="tool-btn danger block-btn" id="block-current" hidden>
+                    <i class="fa-solid fa-ban"></i> Bloquear dominio
+                </button>
             </div>
 
+        </div>
+
+        <!-- Panel de alertas de seguridad (S10) -->
+        <div class="panel alerts-panel">
+            <h2 class="panel-title">Alertas de Seguridad <span class="alerts-count" id="alerts-count">0</span></h2>
+            <div class="alerts-list" id="alerts-list">
+                <div class="measure-row">Sin alertas registradas.</div>
+            </div>
         </div>
     </section>
 
 </main>
 
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
