@@ -180,7 +180,9 @@ async function analizar(url) {
   if (state.apiOnline && window.PhishingAPI) {
     try {
       const r = await window.PhishingAPI.analizar(url, state.token);
-      return normalizarApi(r);
+      const out = normalizarApi(r);
+      cargarAlertas(); // refleja la alerta recién creada sin esperar el polling
+      return out;
     } catch {
       state.apiOnline = false;
       estadoApi();

@@ -108,7 +108,7 @@ function netRender(r, origen) {
 
   const f = document.querySelector("#net-findings");
   f.innerHTML = r.detalle.length
-    ? r.detalle.map((d) => `<div class="net-finding"><strong>${d.nombre}</strong> (+${d.peso})<br><span>${d.detalle}</span></div>`).join("")
+    ? r.detalle.map((d) => `<div class="net-finding"><strong>${d.nombre}</strong> (+${d.peso})<br><span>${d.detalle || d.explicacion || ""}</span></div>`).join("")
     : "<div class='net-finding ok'><strong>Sin hallazgos de red</strong><br><span>La conexión no presenta riesgos de red detectables con el contexto indicado.</span></div>";
 
   document.querySelector("#net-rules").innerHTML = r.reglas.map((x) => `<div class="net-rule">${x}</div>`).join("");
