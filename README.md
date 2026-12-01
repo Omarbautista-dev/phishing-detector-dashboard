@@ -128,22 +128,14 @@ Para agregar un indicador nuevo, agrega un objeto a `INDICATORS` y su `.legend-i
 
 ## 📚 Docs
 
-Entrega final:
-
-- `docs/ENTREGA-FINAL-COMPLETA.pdf` (documento único: informe + manual + pruebas + evidencias + código)
-- `docs/INFORME-TECNICO-FINAL.pdf` · `docs/INFORME-TECNICO-FINAL.docx` · `docs/INFORME-TECNICO-FINAL.md`
-- `docs/MANUAL-EJECUCION.md`
-- `docs/PRUEBAS-FINALES.md`
-- `docs/CHECKLIST-ENTREGABLES.md`
-- `docs/evidencias/` (capturas, arquitectura, topología y salida de pruebas)
-- `docs/ENTREGABLES.md` (índice de los 8 productos)
-
 Documentación de investigación:
 
 - `docs/E2-marco-investigacion.md`
 - `docs/E2-marco-US01-patrones.md`
 - `docs/E2-marco-US02-apis.md`
 - `docs/E2-marco-US03-pesos.md`
+
+> La documentación final de entrega se conserva en local y no se publica en este repositorio.
 
 ## 🗺️ Roadmap
 
