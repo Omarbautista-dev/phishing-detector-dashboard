@@ -16,6 +16,10 @@
 
 Checklist de entrega y verificación previa: [CHECKLIST-ENTREGABLES.md](CHECKLIST-ENTREGABLES.md).
 
+### Documento único para subir
+
+[ENTREGA-FINAL-COMPLETA.pdf](ENTREGA-FINAL-COMPLETA.pdf) reúne en un solo archivo la ficha, el checklist, el informe técnico, el manual, las pruebas, las evidencias y la organización del código.
+
 ## Evidencias oficiales
 | # | Evidencia | Documento |
 |---|---|---|
