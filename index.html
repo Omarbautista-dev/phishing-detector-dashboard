@@ -115,6 +115,54 @@
                 <div class="measure-row">Sin alertas registradas.</div>
             </div>
         </div>
+
+        <!-- Seguridad en Redes (cierre complementario) -->
+        <div class="panel network-panel" id="network-panel">
+            <h2 class="panel-title">Seguridad en Redes</h2>
+            <p class="network-hint">
+                Riesgo de la conexión según cifrado, TLS, certificado, DNS y red Wi-Fi.
+                <strong>HTTPS cifra el canal, pero no garantiza que el sitio sea legítimo.</strong>
+            </p>
+            <div class="network-grid">
+                <div class="network-controls">
+                    <label>Red Wi-Fi
+                        <select id="net-wifi">
+                            <option value="wpa3">WPA3</option>
+                            <option value="wpa2" selected>WPA2</option>
+                            <option value="wpa">WPA (TKIP)</option>
+                            <option value="wep">WEP</option>
+                            <option value="abierta">Abierta</option>
+                        </select>
+                    </label>
+                    <label>TLS
+                        <select id="net-tls">
+                            <option value="1.3" selected>TLS 1.3</option>
+                            <option value="1.2">TLS 1.2</option>
+                            <option value="1.1">TLS 1.1</option>
+                            <option value="1.0">TLS 1.0</option>
+                        </select>
+                    </label>
+                    <label class="chk"><input type="checkbox" id="net-cert" checked> Certificado válido</label>
+                    <label class="chk"><input type="checkbox" id="net-hsts" checked> HSTS</label>
+                    <label class="chk"><input type="checkbox" id="net-dns" checked> DNS consistente</label>
+                    <label>Redirecciones
+                        <input type="number" id="net-redirects" min="0" max="10" value="0">
+                    </label>
+                    <button class="tool-btn" id="net-eval"><i class="fa-solid fa-shield-halved"></i> Evaluar conexión</button>
+                    <span id="net-source" class="net-source"></span>
+                </div>
+                <div class="network-result">
+                    <div class="net-score-row">
+                        <span id="net-level" class="net-level">—</span>
+                        <span id="net-score">0/100</span>
+                    </div>
+                    <div class="net-bar"><div id="net-bar-fill"></div></div>
+                    <div id="net-findings" class="net-findings">Sin evaluación. Analiza una URL y pulsa "Evaluar conexión".</div>
+                    <div id="net-rules" class="net-rules"></div>
+                    <div id="net-recs" class="net-recs"></div>
+                </div>
+            </div>
+        </div>
     </section>
 
 </main>
@@ -122,5 +170,6 @@
 <script src="js/config.js"></script>
 <script src="js/api.js"></script>
 <script src="js/app.js"></script>
+<script src="js/network.js"></script>
 </body>
 </html>
