@@ -92,6 +92,15 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         ruta, q = self._ruta()
 
+        if ruta == "/":
+            return self._json({
+                "servicio": "Phishing Detector API",
+                "estado": "ok",
+                "dashboard": "python3 serve.py → http://localhost:8000",
+                "endpoints": ["/api/health", "/api/analyze", "/api/alerts",
+                              "/api/blocklist", "/api/network/analyze",
+                              "/api/historial", "/api/auditoria"],
+            })
         if ruta == "/api/health":
             return self._json({"status": "ok", "motor": "engine/motor.py",
                                "reglas": "engine/phishing_rules.pl",

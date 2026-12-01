@@ -40,9 +40,9 @@ python3 backend/network_security.py          # Seguridad en Redes
 python3 -m unittest discover -s tests        # 43 pruebas
 python3 tests/benchmark.py                   # E7 (regenera métricas)
 python3 tests/demo_5_urls.py                 # Prueba final 5 URLs
-python3 serve.py                             # dashboard :8080 + API :8000 (modo conectado)
+python3 serve.py                             # dashboard + API en http://localhost:8000
 python3 backend/api.py --port 8000           # solo API
 ```
 
-> Abre el dashboard en **http://localhost:8080** para el modo conectado. En GitHub Pages (HTTPS) el
-> navegador bloquea `http://localhost` y el dashboard usa el motor local (comportamiento esperado).
+> Abre el dashboard en **http://localhost:8000** (no en GitHub Pages) para el modo conectado.
+> En Pages (HTTPS) el navegador bloquea `http://localhost` y el dashboard usa el motor local.
