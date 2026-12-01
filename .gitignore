@@ -6,3 +6,13 @@ data/
 .idea/
 __pycache__/
 *.pyc
+
+# Documentación final de entrega: solo local
+docs/ENTREGA-FINAL-COMPLETA.*
+docs/INFORME-TECNICO-FINAL.*
+docs/MANUAL-EJECUCION.md
+docs/PRUEBAS-FINALES.md
+docs/CHECKLIST-ENTREGABLES.md
+docs/evidencias/
+tools/md_a_docx.py
+tools/build_entrega_pdf.py
