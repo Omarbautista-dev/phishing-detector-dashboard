@@ -1,7 +1,7 @@
 # E7 · Reporte de Pruebas (S11)
 > S11 (16–20 Nov) · Ciberseguridad / Gestión de Proy. · Omar + John · Completo (01-dic-2026)
 > Ejecución: `python3 tests/benchmark.py` · Datos crudos: `docs/benchmark_resultados.json`
-> Suite funcional: `python3 -m unittest discover -s tests` → **29/29 OK**
+> Suite funcional: `python3 -m unittest discover -s tests` → **43/43 OK** (29 base + 14 de Seguridad en Redes)
 
 ## 1. Casos de prueba técnicos (falsos positivos / negativos)
 Dataset S04: 69 URLs (40 legítimas, 29 phishing). Predicción: `nivel != segura` ⇒ malicioso.
@@ -49,4 +49,4 @@ Ambos FN son límites conocidos del motor de 7 reglas, no regresiones. No se fue
 | 01-dic-2026 | Alertas sin estado | `ack` por alerta + contador de pendientes en dashboard | ✅ |
 
 ## 4. Conclusión
-Sistema estable: 29/29 pruebas, 0 FP, accuracy 97.1 %, latencia de motor sub-milisegundo y API < 50 ms p99. Los 2 FN quedan como riesgo aceptado y trabajo futuro (reputación externa).
+Sistema estable: 43/43 pruebas, 0 FP, accuracy 97.1 %, latencia de motor sub-milisegundo y API < 50 ms p99. Los 2 FN quedan como riesgo aceptado y trabajo futuro (reputación externa). El módulo de Seguridad en Redes aporta 14 pruebas adicionales (reglas R1–R4 y Wi-Fi).
