@@ -1,6 +1,21 @@
 # Índice de entregables — Phishing Detector
 > Carpeta digital de las 8 evidencias + módulos complementarios. Actualizado: 01-dic-2026.
 
+## Entrega final — 8 productos obligatorios
+
+| # | Producto | Entregable | Ubicación |
+|---|---|---|---|
+| 1 | Sistema funcional | Dashboard, API, motor, autenticación, bloqueo y red | `../index.html`, `../backend/`, `../engine/`, `../serve.py` |
+| 2 | Dashboard | Métricas, historial, alertas, bloqueo y panel de red | `../index.html`, `../js/`, `../css/` |
+| 3 | Topología de red | Diagrama VLAN, IP, DMZ, VPN y controles | [topologia-red.md](topologia-red.md) · [topologia.png](evidencias/topologia.png) |
+| 4 | Seguridad en Redes | 11 indicadores, reglas R1–R4 y medidas | [S13-seguridad-redes.md](S13-seguridad-redes.md) · `../backend/network_security.py` |
+| 5 | Pruebas | 5 casos + suite 43/43 + benchmark | [PRUEBAS-FINALES.md](PRUEBAS-FINALES.md) · [E7](E7-reporte-pruebas.md) |
+| 6 | Evidencias | Capturas, diagramas y salida de pruebas | [evidencias/](evidencias/README.md) |
+| 7 | Código fuente | Repositorio completo y organizado | GitHub: `Omarbautista-dev/phishing-detector-dashboard` |
+| 8 | Documentación | Informe técnico final (15 pp.) + manual breve | [INFORME-TECNICO-FINAL.pdf](INFORME-TECNICO-FINAL.pdf) · [MANUAL-EJECUCION.md](MANUAL-EJECUCION.md) |
+
+Checklist de entrega y verificación previa: [CHECKLIST-ENTREGABLES.md](CHECKLIST-ENTREGABLES.md).
+
 ## Evidencias oficiales
 | # | Evidencia | Documento |
 |---|---|---|
