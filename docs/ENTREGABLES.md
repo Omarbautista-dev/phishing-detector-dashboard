@@ -18,6 +18,12 @@
 - [S09 — Dashboard Interactivo](S09-dashboard-interactivo.md)
 - [S10 — Bloqueo / Redes](S10-bloqueo-redes.md)
 
+## Cierre complementario — Seguridad en Redes
+- [S13 — Seguridad en Redes](S13-seguridad-redes.md) (DNS/HTTP/HTTPS, TCP/IP, WEP/WPA/WPA2, reglas R1–R4 y prueba de 5 URLs)
+- [Topología de red](topologia-red.md) (VLAN, direccionamiento IP y VPN)
+- Código: `../backend/network_security.py` · UI: `../js/network.js`
+- Pruebas: `../tests/test_network.py` · Demo: `../tests/demo_5_urls.py` · [resultados](pruebas_5_urls.json)
+
 ## Código
 - Frontend: `../index.html`, `../css/`, `../js/`
 - Backend/API: `../backend/api.py`, `../backend/auth.py`, `../backend/blocking.py`
@@ -30,7 +36,9 @@
 python3 dataset/extract_features.py          # E3
 python3 backend/auth.py                      # E5
 python3 backend/blocking.py                  # S10
-python3 -m unittest discover -s tests        # 29 pruebas
+python3 backend/network_security.py          # Seguridad en Redes
+python3 -m unittest discover -s tests        # 43 pruebas
 python3 tests/benchmark.py                   # E7 (regenera métricas)
+python3 tests/demo_5_urls.py                 # Prueba final 5 URLs
 python3 backend/api.py --port 8000           # API
 ```

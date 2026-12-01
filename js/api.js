@@ -51,7 +51,7 @@
     return request(`/api/alerts/${id}/ack`, { method: "POST" });
   }
 
-  async function bloquear(dominio, motivo = "manual") {
+    async function bloquear(dominio, motivo = "manual") {
     return request("/api/blocklist", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -59,5 +59,13 @@
     });
   }
 
-  window.PhishingAPI = { salud, analizar, login, alertas, atenderAlerta, bloquear, base };
+  async function redAnalizar(payload) {
+    return request("/api/network/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  }
+
+  window.PhishingAPI = { salud, analizar, login, alertas, atenderAlerta, bloquear, redAnalizar, base };
 })();

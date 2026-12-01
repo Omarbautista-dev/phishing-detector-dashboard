@@ -129,6 +129,7 @@ function render() {
 
 function showDetail(it) {
   state.actual = it;
+  window.__lastUrl = it.url;
   const btn = $("#block-current");
   if (btn) btn.hidden = it.nivel === "segura";
   const chart = $("#risk-chart");

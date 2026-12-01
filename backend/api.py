@@ -31,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import backend.auth as auth  # noqa: E402
 import backend.blocking as blocking  # noqa: E402
+import backend.network_security as netsec  # noqa: E402
 from engine.motor import evaluar  # noqa: E402
 
 SESIONES: dict[str, dict] = {}
@@ -123,6 +124,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"error": "parámetro 'url' requerido"}, 400)
             return self._json(blocking.simular(url))
 
+        # ---- Seguridad en Redes (cierre complementario) ----
+        if ruta == "/api/network/indicators":
+            return self._json(netsec.catalogo())
+
         self._json({"error": "no encontrado"}, 404)
 
     def do_POST(self):
@@ -165,6 +170,21 @@ class Handler(BaseHTTPRequestHandler):
             except ValueError as e:
                 return self._json({"error": str(e)}, 400)
             return self._json({"ok": True, "regla": reg})
+
+        if ruta == "/api/network/analyze":
+            data = self._body()
+            url = (data.get("url") or "").strip()
+            if not url:
+                return self._json({"error": "campo 'url' requerido"}, 400)
+            return self._json(netsec.evaluar_red(
+                url,
+                wifi=data.get("wifi", "wpa2"),
+                tls=data.get("tls", "1.3"),
+                cert_valido=data.get("cert_valido", True),
+                hsts=data.get("hsts", True),
+                redirects=data.get("redirects", 0),
+                dns_ok=data.get("dns_ok", True),
+            ))
 
         if ruta.startswith("/api/alerts/") and ruta.endswith("/ack"):
             try:
