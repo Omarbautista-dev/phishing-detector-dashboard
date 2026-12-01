@@ -1,0 +1,6 @@
+# Dependencias de ejecución (dashboard + API)
+bcrypt>=4.0
+cryptography>=41.0
+
+# Solo para pruebas y benchmark (opcional)
+requests>=2.31
