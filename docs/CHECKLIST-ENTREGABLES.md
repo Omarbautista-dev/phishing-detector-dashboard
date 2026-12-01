@@ -50,7 +50,7 @@ python3 tests/demo_5_urls.py            # 5 casos
 python3 serve.py                        # http://localhost:8000
 ```
 
-- [ ] Completar en la portada: matrículas, apellidos de John y nombre del docente.
+- [ ] Completar en la portada: matrícula de John y nombre del docente.
 - [ ] Revisar que el PDF abra correctamente (15 páginas).
 - [ ] Confirmar que el repositorio esté público o compartido con el docente.
 - [ ] Tener a mano el guion de demo de 3 minutos (`docs/guion-demo-3min.md`).
