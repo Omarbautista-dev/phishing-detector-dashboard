@@ -4,7 +4,7 @@
 
 Dashboard web para detectar intentos de phishing con 7 heurísticas en frontend. Analiza una URL, calcula nivel de riesgo y recomienda medidas.
 
-Stack: HTML + CSS + JS vanilla. Sin backend, sin build.
+Stack: HTML + CSS + JS vanilla + API Python (biblioteca estándar). Sin build.
 
 > Autores: Omar & John
 
@@ -41,8 +41,9 @@ Stack: HTML + CSS + JS vanilla. Sin backend, sin build.
 
 ## ✅ Requisitos
 
+- Python **3.9+** (para el dashboard con API)
+- `pip install -r requirements.txt` (bcrypt y cryptography; `requests` solo para pruebas)
 - Navegador moderno (Chrome / Edge / Firefox)
-- Opcional para servidor local: Python 3 o VS Code + Live Server
 - No necesitas Node, npm, ni base de datos
 
 ## 🚀 Uso
@@ -55,26 +56,35 @@ https://omarbautista-dev.github.io/phishing-detector-dashboard/
 
 Se despliega solo con push a `master` por `.github/workflows/pages.yml`.
 
-Actívalo en: Repo > Settings > Pages > Deploy from GitHub Actions.
+> En Pages (HTTPS) el navegador bloquea `http://localhost`, así que el dashboard funciona en **modo local**
+> (motor espejo en JavaScript). Para el **modo API** usa la Opción 2.
 
-### Opción 2: Abrir local directo
-
-```bash
-git clone https://github.com/Omarbautista-dev/phishing-detector-dashboard.git
-cd phishing-detector-dashboard
-# doble clic en index.html
-```
-
-### Opción 3: Con servidor local (recomendado, evita problemas con rutas)
+### Opción 2: Dashboard + API (recomendado)
 
 ```bash
-git clone https://github.com/Omarbautista-dev/phishing-detector-dashboard.git
+git clone git@github.com:Omarbautista-dev/phishing-detector-dashboard.git
 cd phishing-detector-dashboard
-python3 -m http.server 8000
-# abre http://localhost:8000
+pip install -r requirements.txt
+python3 serve.py
+# abre http://localhost:8000  →  "API conectada"
 ```
 
-O en VS Code: clic derecho en `index.html` > Open with Live Server.
+`serve.py` levanta **todo en un solo puerto**:
+
+- `http://localhost:8000/` → dashboard
+- `http://localhost:8000/api/...` → API REST
+
+En Windows usa `python serve.py`. Si el puerto 8000 está ocupado: `python3 serve.py --port 8001`.
+
+### Opción 3: Solo el dashboard (modo local, sin API)
+
+```bash
+python3 -m http.server 8080
+# abre http://localhost:8080
+```
+
+O abre `index.html` directamente. El análisis funciona con el motor local (mismas reglas), pero sin alertas,
+bloqueo ni historial cifrado del servidor.
 
 ## 🧪 Prueba rápida
 
@@ -89,11 +99,16 @@ O en VS Code: clic derecho en `index.html` > Open with Live Server.
 
 ```text
 phishing-detector-dashboard/
-├── index.html                  # Dashboard, search-bar, panels
-├── css/styles.css              # Estilos principales
-├── css/variables.css           # Variables
-├── js/app.js                   # INDICATORS, analyze(), render(), showDetail()
-├── docs/                       # Investigación E2-marco-*.md
+├── index.html                  # Dashboard
+├── serve.py                    # Dashboard + API en un solo puerto
+├── requirements.txt            # bcrypt, cryptography, requests
+├── css/                        # Estilos
+├── js/                         # app.js, api.js, config.js, network.js
+├── backend/                    # api.py, auth.py, blocking.py, network_security.py
+├── engine/                     # phishing_rules.pl + motor.py
+├── dataset/                    # corpus y extracción de características
+├── tests/                      # pruebas + benchmark + demo 5 URLs
+├── docs/                       # evidencias y documentación
 └── .github/workflows/pages.yml # Deploy a Pages
 ```
 
@@ -102,10 +117,12 @@ phishing-detector-dashboard/
 `js/app.js`:
 
 ```js
-const score = Math.round((hits.length / 7) * 100);
+const score = Math.round((suma / 23) * 100); // pesos: IP 5, @ 5, HTTPS 3, keywords 3, guion 3, larga 2, subdominios 2
+// >= 56 crítica · >= 25 sospechosa · resto segura
 ```
 
-Cada indicador es un `{id, label, test(url), fix}` con regex / `URL()`. No hay IA, son reglas.
+Cada indicador es un `{id, label, weight, test(url), fix}` con regex / `URL()`. No hay IA, son reglas ponderadas.
+El backend (`engine/motor.py`) aplica exactamente los mismos pesos y umbrales.
 
 Para agregar un indicador nuevo, agrega un objeto a `INDICATORS` y su `.legend-item` en `index.html`.
 
@@ -118,10 +135,11 @@ Para agregar un indicador nuevo, agrega un objeto a `INDICATORS` y su `.legend-i
 
 ## 🗺️ Roadmap
 
-- [ ] Conectar motor Prolog + API real (S06/S07)
-- [ ] Guardar historial en localStorage
-- [ ] Agregar modo oscuro / exportar reporte
-- [ ] Tests de URLs
+- [x] Conectar motor Prolog + API real (S06/S07)
+- [x] Guardar historial en localStorage
+- [x] Exportar reporte CSV/JSON
+- [x] Tests de URLs (43 pruebas)
+- [ ] Reputación externa (Safe Browsing / VirusTotal)
 
 ## 👨‍💻 Autores
 
